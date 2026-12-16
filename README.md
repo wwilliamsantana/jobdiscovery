@@ -1,17 +1,59 @@
 # Job Discovery
 
-Projeto pessoal para encontrar vagas de tecnologia no Brasil e preparar currículos específicos. Em P0, medimos a qualidade das fontes antes de construir a aplicação.
+Piloto local em português para encontrar vagas de tecnologia no Brasil. A P1 conecta interface, API e banco. O catálogo persistente e a coleta agendada ficam para P2. Consulte o [roadmap](docs/product/roadmap.md), a [arquitetura](docs/architecture/overview.md) e a [decisão sobre o piloto](docs/decisions/0001-local.md).
 
-Python 3.13.7, versão local testada. A prova de conceito usa apenas a biblioteca padrão, sem dependências externas. A partir da raiz, execute
+## Instalação em ambiente novo
+
+Use Python 3.13.7, Node 24 e Docker Compose v2. Execute na raiz em PowerShell. Para o primeiro uso gere a senha uma vez, sem sobrescrever um arquivo existente. Conserve a senha para o volume criado.
 
 ```powershell
-Set-Location apps/api
-python -m unittest discover -s tests -v
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r apps/api/requirements.lock
+npm.cmd ci --prefix apps/web
+python -c "import secrets;open('.env','x').write('POSTGRES_PASSWORD='+secrets.token_hex(32))"
+$env:POSTGRES_PASSWORD = (Get-Content .env | Where-Object { $_ -match '^POSTGRES_PASSWORD=' }) -replace '^POSTGRES_PASSWORD=', ''
+docker compose up -d --wait db
 ```
 
-Consulte o [roadmap](docs/product/roadmap.md).
+## Banco já preparado neste computador
 
-Ainda em apps/api, execute `python -m discovery --pages 10 --review --export` para consultar os 20 quadros. Para limitar a um quadro, acrescente `--board ciandt` ou consulte as opções com `python -m discovery --help`. A revisão imprime amostras no terminal. A exportação substitui apenas output/metrics.json e output/metrics.csv com contagens e diagnósticos. Código 1 indica coleta parcial ou falha. Não há banco, expiração ou agendamento nesta fase.
+Sem Docker no ambiente de teste, usei PostgreSQL 17.12 do pacote @embedded-postgres/windows-x64@17.12.0-beta.19 em .local, fora do Git. Não inicie o Compose junto. Para reutilizar a instalação de teste na raiz, use o bloco abaixo em vez do anterior. O banco não inicia automaticamente com o Windows.
+
+```powershell
+$pg = '.local/node_modules/@embedded-postgres/windows-x64/native/bin/pg_ctl.exe'
+& $pg -D .local/data status
+if ($LASTEXITCODE -eq 3) { & $pg -D .local/data -l .local/postgres.log -o "-h 127.0.0.1 -p 55432" -w start }
+$env:POSTGRES_PASSWORD = Get-Content .local/pgpass -Raw
+```
+
+## API e testes
+
+No mesmo terminal, com a senha carregada, execute a partir da raiz.
+
+```powershell
+$py = (Resolve-Path .venv/Scripts/python.exe).Path
+Set-Location apps/api
+& $py -m alembic upgrade head
+& $py -m pytest -q
+& $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Em outro terminal a partir da raiz, execute a interface sem carregar a senha.
+
+```powershell
+Set-Location apps/web
+npm.cmd run build
+npm.cmd run check
+npm.cmd start
+```
+
+Abra [o diagnóstico](http://127.0.0.1:3000) e [a API](http://127.0.0.1:8000/health). Para encerrar, use Ctrl+C nos terminais. Na raiz, execute `docker compose stop db` com a configuração do Compose ou `& $pg -D .local/data -w stop` no terminal do banco local. Não exponha esses serviços à rede.
+
+## Consultas da P0
+
+A partir de apps/api, com a instalação acima, use o Python do ambiente virtual. Os comandos de coleta em si usam a biblioteca padrão.
+
+Execute `python -m discovery --pages 10 --review --export` para consultar os 20 quadros. Para limitar a um quadro, acrescente `--board ciandt` ou consulte as opções com `python -m discovery --help`. A revisão imprime amostras no terminal. A exportação substitui apenas output/metrics.json e output/metrics.csv com contagens e diagnósticos. Código 1 indica coleta parcial ou falha. Os comandos da PoC não gravam no banco.
 
 A coleta atual funciona sem credenciais. Na P0, selecionar fontes que dispensem cartão de crédito.
 

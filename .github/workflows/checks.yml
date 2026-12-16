@@ -1,0 +1,49 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.7'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Gerar senha temporária para o banco de teste
+        shell: bash
+        run: |
+          password="$(openssl rand -hex 32)"
+          echo "::add-mask::$password"
+          echo "POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
+      - run: docker compose up -d --wait db
+      - working-directory: apps/api
+        run: |
+          python -m pip install -r requirements.lock
+          python -m pip check
+          ruff check app migrations tests/test_health.py
+          ruff format --check app migrations tests/test_health.py
+          mypy app
+          python -m alembic upgrade head
+          python -m alembic upgrade head
+          python -m pytest -q
+      - working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+          npm run check
+      - name: Verificar integração local
+        run: |
+          (cd apps/api && python -m uvicorn app.main:app --host 127.0.0.1) &
+          (cd apps/web && npm start) &
+          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
+          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/ > /tmp/status.html
+          grep -q "Conexão ativa" /tmp/status.html
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f8f3; color: #142e2b; font: 16px system-ui,sans-serif }
+main { --accent: #006b55; max-width: 940px; width: 88%; margin: 0 auto 52px }
+.warning { --accent: #9a4519 }
+header, section, dl div, footer { display:flex; align-items:center; justify-content:space-between; gap:18px }
+header, footer, small { color: #515f5c; font-size: 14px }
+header { border-bottom: 1px solid #ced7d1; padding: 26px 0 }
+strong { color: #142e2b; font-size: 20px; letter-spacing: -.7px }
+strong span { color: var(--accent); font-size: 26px; vertical-align: -1px }
+section { padding: clamp(50px,9vw,110px) 0 56px }
+small { font: 600 13px monospace; text-transform: uppercase; letter-spacing: .09em; color: var(--accent) }
+h1 { margin: 16px 0; font-size: clamp(38px,6vw,72px); line-height: 1.05; letter-spacing: -.058em }
+p { max-width: 470px; color: #415450; line-height: 1.6; font-size: 18px }
+svg { color:var(--accent); width: 30%; flex: none }
+dl { margin:0; border-top: 1px solid #b5c5bc }
+dl div { border-bottom: 1px solid #ced7d1; padding: 22px 0 }
+dd { margin:0; color:var(--accent); font-weight: 600 }
+footer { margin-top: 26px; flex-wrap: wrap }
+a { background:#163d36; color:white; text-decoration:none; padding:14px 20px; border-radius:9px; font-weight:600 }
+a span { margin-left:10px }
+a:focus-visible { outline: 3px solid #018260; outline-offset: 4px }
+@media (hover:hover) { a:hover { background:#006b55 } }
+@media (max-width:600px) { svg {display:none} header {flex-wrap:wrap} section {padding-bottom:28px} }
