@@ -3,8 +3,8 @@
 | ID | Prioridade | Estado | Aceite |
 |---|---|---|---|
 | P0.1 | Alta | concluído | Base Python e testes locais |
-| P0.2 | Alta | em andamento | Medir duas APIs públicas e revisar duplicidade |
-| P0.3 | Alta | planejado | 100 vagas únicas de TI no Brasil, 30 iniciais, links utilizáveis em 100%, descrições disponíveis e permitidas em 80%, frequência e custo aprovados |
+| P0.2 | Alta | concluído | Medir duas APIs públicas e revisar duplicidade |
+| P0.3 | Alta | em andamento | 100 vagas únicas de TI no Brasil, 30 iniciais, links utilizáveis em 100%, descrições disponíveis e permitidas em 80%, frequência e custo aprovados |
 | P1 | Alta | planejado | Após aprovação, conectar web, API e banco |
 | P2 | Alta | planejado | Coleta persistente idempotente e agendada |
 | P3 | Alta | planejado | Filtrar, salvar e abrir vagas reais |
