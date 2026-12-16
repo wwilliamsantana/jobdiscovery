@@ -8,3 +8,9 @@ output/
 *.docx
 .ruff_cache/
 .pytest_cache/
+.mypy_cache/
+.local/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
