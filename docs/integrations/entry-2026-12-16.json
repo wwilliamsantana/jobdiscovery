@@ -1,0 +1,38 @@
+[
+  {
+    "source": "joonow",
+    "raw": 192,
+    "repeated": 7,
+    "tech": 102,
+    "intern": 38,
+    "trainee": 4,
+    "junior": 25,
+    "similar": 0,
+    "descriptions": 0,
+    "links": 67,
+    "invalid": 0,
+    "truncated": 3,
+    "error": "",
+    "entry": 67,
+    "seconds": 22.04,
+    "utc": "2026-12-16T13:37:03.093271+00:00"
+  },
+  {
+    "source": "himalayas",
+    "raw": 75,
+    "repeated": 0,
+    "tech": 33,
+    "intern": 3,
+    "trainee": 1,
+    "junior": 18,
+    "similar": 0,
+    "descriptions": 22,
+    "links": 22,
+    "invalid": 0,
+    "truncated": 0,
+    "error": "",
+    "entry": 22,
+    "seconds": 7.17,
+    "utc": "2026-12-16T13:37:10.262489+00:00"
+  }
+]

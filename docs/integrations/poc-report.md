@@ -25,3 +25,16 @@ Amostra de revisão de seis títulos e links de CI&T e VTEX. Zero fusões por ID
 Classificação por título e local, com lista parcial de cidades e cargos. Pode perder vagas ou incluir falsos positivos. Não infere experiência pela descrição. Não houve cobrança observada. Ver [condições](sources.md) e [comandos](../../README.md).
 
 Priorizar programas de entrada e mais quadros com vagas brasileiras. Repetir a medição e revisar links, duplicatas, retenção e frequência antes da P1.
+
+## Amostra de entrada em 16/12/2026
+
+[Métricas](entry-2026-12-16.json). Consulta separada dos 20 quadros, sem somar os resultados históricos.
+
+| Fonte | Brutas | TI | Estágio | Trainee | Júnior | Descrições de entrada |
+|---|---:|---:|---:|---:|---:|---:|
+| [Vagas via Joonow](https://www.joonow.com/) | 192 | 102 | 38 | 4 | 25 | 0 |
+| [Vagas via Himalayas](https://himalayas.app/) | 75 | 33 | 3 | 1 | 18 | 22 |
+
+Joonow retornou mais páginas em três das quatro buscas (software, dados, desenvolvedor e trainee). Sete IDs repetidos removidos. A listagem não inclui descrição. Himalayas retornou quatro páginas. Sem erros nas duas consultas. Ver [condições](sources.md).
+
+89 anúncios com sinal de entrada no título e URLs em formato esperado. Não houve abertura individual de todos os links. A revisão revelou sobreposição provável entre fontes, inclusive na Sezzle, e títulos ambíguos de dados. Não presumir 89 vagas únicas. P0 em aberto até verificar pertinência, duplicidade, links, descrições e frequência. Priorizar consultas simples sem cartão.

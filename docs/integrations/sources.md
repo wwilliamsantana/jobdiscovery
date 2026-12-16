@@ -31,3 +31,9 @@ Adzuna descartada a pedido do proprietário porque o cadastro solicitou cartão 
 - [vtex](https://job-boards.greenhouse.io/vtex)
 
 Para Lever e Greenhouse, fizemos consultas manuais via CLI sem chave ou contratação. Não identificamos cota GET garantida nem autorização ampla para arquivar ou redistribuir anúncios. Uso restrito à medição pontual em memória. Sem agendamento. Intervalo de uma hora ainda depende de validação. HTTP 429 interrompe o quadro. Sem requisições de candidatura.
+
+## Buscas pessoais sem chave em 16/12/2026
+
+- [Vagas via Joonow](https://www.joonow.com/). [API](https://www.joonow.com/pt-br/desenvolvedores) e [termos](https://www.joonow.com/pt-br/termos-da-api). Limite publicado de 10 consultas por minuto por IP sem chave. Uma página de até 50 por termo, com intervalo de 7 segundos. Preservar url e applyUrl, atribuir junto aos resultados e atualizar em até 24 h se houver retenção. Proibidas cópia, revenda e criação de serviço concorrente. Uso limitado à avaliação pessoal.
+- [Vagas via Himalayas](https://himalayas.app/). [API](https://himalayas.app/docs/remote-jobs-api) com cota pública compartilhada. Até quatro páginas de 20 para software remoto, nível de entrada, Brasil explícito. Manter atribuição e link.
+- As duas consultas funcionaram sem cadastro ou cartão. Execução manual, sem agendamento ou retenção de anúncios. Em HTTP 429 interromper a fonte e aguardar o intervalo indicado antes de repetir.

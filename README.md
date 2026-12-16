@@ -16,3 +16,7 @@ Ainda em apps/api, execute `python -m discovery --pages 10 --review --export` pa
 A coleta atual funciona sem credenciais. Na P0, selecionar fontes que dispensem cartão de crédito.
 
 [Relatório das coletas](docs/integrations/poc-report.md)
+
+## Busca simples de estágio, trainee e júnior
+
+Em apps/api, execute `python -m discovery.entry --review`. Sem cadastro, cartão ou instalação adicional. Para uma única fonte, acrescente `--source joonow` ou `--source himalayas`. A revisão exibe nível, empresa, título e links de anúncio e candidatura. A opção `--export` grava somente métricas em output/entry.json. A amostra tem limite de páginas. Erros ou registros inválidos retornam código 1.
