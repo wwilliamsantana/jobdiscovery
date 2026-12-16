@@ -20,3 +20,18 @@ A coleta atual funciona sem credenciais. Na P0, selecionar fontes que dispensem 
 ## Busca simples de estágio, trainee e júnior
 
 Em apps/api, execute `python -m discovery.entry --review`. Sem cadastro, cartão ou instalação adicional. Para uma única fonte, acrescente `--source joonow` ou `--source himalayas`. A revisão exibe nível, empresa, título e links de anúncio e candidatura. A opção `--export` grava somente métricas em output/entry.json. A amostra tem limite de páginas. Erros ou registros inválidos retornam código 1.
+
+## Auditoria das quatro fontes
+
+Execute em apps/api, uma vez por vez, com acesso à internet.
+
+```powershell
+python -m discovery.quality
+python -m discovery.details
+```
+
+O primeiro comando mede anúncios de TI no Brasil e o subconjunto de entrada. Consulta as descrições da Joonow com espaçamento de 6,4 s e pode levar mais de 12 minutos. Após a recusa de acesso direto em três portais, apenas a Greenhouse tem verificação de página habilitada. Os demais usam as APIs. São verificados apenas endereços HTTPS de anúncios em caminhos conhecidos. Redirecionamentos ficam bloqueados, exceto a migração exata entre os dois domínios da Greenhouse. HTTP 403, 429 ou 503 suspende as verificações de páginas desse portal. O segundo comando confere anúncios nas APIs oficiais da Himalayas e da Lever de forma independente.
+
+Os arquivos output/quality.json e output/details.json são substituídos a cada execução. O código de saída indica erros técnicos de coleta, não aprovação da P0. Confira também partial_queries, pages e as descrições. Não some rodadas diferentes. Para uma conferência rápida da deduplicação, use `python -m discovery.quality --listings-only`. A saída output/listings.json cobre apenas listagens. Campos ausentes nessa modalidade não indicam falha da página ou da descrição detalhada. A opção --remaining-joonow serve somente para complementar uma amostra anterior restrita a descrições de nível inicial. A execução padrão já consulta todos os níveis.
+
+A atribuição e os limites estão no [registro de fontes](docs/integrations/sources.md).

@@ -1,0 +1,178 @@
+{
+  "utc": "2026-12-16T13:57:13.660861+00:00",
+  "sources": {
+    "joonow": {
+      "stats": {
+        "partial_queries": 3,
+        "repeated_ids": 6
+      },
+      "all": {
+        "total": 102,
+        "pages": {
+          "unchecked": 102
+        },
+        "missing": 102,
+        "substantial": 0,
+        "both": 0,
+        "levels": {
+          "trainee": 4,
+          "junior": 25,
+          "intern": 38,
+          "senior": 1,
+          "unknown": 33,
+          "mid": 1
+        }
+      },
+      "entry": {
+        "total": 67,
+        "pages": {
+          "unchecked": 67
+        },
+        "missing": 67,
+        "substantial": 0,
+        "both": 0,
+        "levels": {
+          "trainee": 4,
+          "junior": 25,
+          "intern": 38
+        }
+      }
+    },
+    "himalayas": {
+      "stats": {
+        "partial_queries": 0
+      },
+      "all": {
+        "total": 33,
+        "pages": {
+          "unchecked": 33
+        },
+        "missing": 0,
+        "substantial": 33,
+        "both": 0,
+        "levels": {
+          "junior": 18,
+          "unknown": 10,
+          "intern": 3,
+          "senior": 1,
+          "trainee": 1
+        }
+      },
+      "entry": {
+        "total": 22,
+        "pages": {
+          "unchecked": 22
+        },
+        "missing": 0,
+        "substantial": 22,
+        "both": 0,
+        "levels": {
+          "junior": 18,
+          "intern": 3,
+          "trainee": 1
+        }
+      }
+    },
+    "lever": {
+      "stats": {
+        "partial_queries": 0
+      },
+      "all": {
+        "total": 29,
+        "pages": {
+          "unchecked": 29
+        },
+        "missing": 1,
+        "substantial": 28,
+        "both": 0,
+        "levels": {
+          "senior": 17,
+          "unknown": 8,
+          "lead": 3,
+          "mid": 1
+        }
+      },
+      "entry": {
+        "total": 0,
+        "pages": {},
+        "missing": 0,
+        "substantial": 0,
+        "both": 0,
+        "levels": {}
+      }
+    },
+    "greenhouse": {
+      "stats": {
+        "partial_queries": 0
+      },
+      "all": {
+        "total": 113,
+        "pages": {
+          "unchecked": 113
+        },
+        "missing": 0,
+        "substantial": 113,
+        "both": 0,
+        "levels": {
+          "unknown": 31,
+          "senior": 61,
+          "mid": 5,
+          "lead": 10,
+          "junior": 5,
+          "intern": 1
+        }
+      },
+      "entry": {
+        "total": 6,
+        "pages": {
+          "unchecked": 6
+        },
+        "missing": 0,
+        "substantial": 6,
+        "both": 0,
+        "levels": {
+          "junior": 5,
+          "intern": 1
+        }
+      }
+    }
+  },
+  "removed_levels": {
+    "junior": 2
+  },
+  "merged": 2,
+  "review_groups": 4,
+  "review_cross_source": 4,
+  "all": {
+    "total": 275,
+    "pages": {
+      "unchecked": 275
+    },
+    "missing": 103,
+    "substantial": 172,
+    "both": 0,
+    "levels": {
+      "trainee": 5,
+      "junior": 46,
+      "intern": 42,
+      "senior": 80,
+      "unknown": 82,
+      "mid": 7,
+      "lead": 13
+    }
+  },
+  "entry": {
+    "total": 93,
+    "pages": {
+      "unchecked": 93
+    },
+    "missing": 67,
+    "substantial": 26,
+    "both": 0,
+    "levels": {
+      "trainee": 5,
+      "junior": 46,
+      "intern": 42
+    }
+  }
+}

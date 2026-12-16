@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-16T13:56:39.883040+00:00",
+  "stats": {
+    "partial_queries": 3,
+    "repeated_ids": 2
+  },
+  "all": {
+    "total": 35,
+    "pages": {
+      "unchecked": 35
+    },
+    "missing": 0,
+    "substantial": 35,
+    "both": 0,
+    "levels": {
+      "senior": 1,
+      "unknown": 33,
+      "mid": 1
+    }
+  }
+}

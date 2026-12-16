@@ -1,5 +1,7 @@
 # P0 em 16/12/2026
 
+Resultado mais recente na [auditoria de qualidade](quality.md). P0 em aberto.
+
 ## Rodada ampliada
 
 [Resultados por quadro](metrics-2026-12-16.csv). 20 quadros completos em duas plataformas. Dos 1.000 anúncios, 144 passaram pelos filtros de TI e Brasil. Houve 143 descrições presentes e 144 links com estrutura válida. Sem IDs repetidos ou pares de título e localização idênticos dentro de um quadro. A contagem não elimina republicações entre quadros ou variações de título.
