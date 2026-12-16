@@ -27,8 +27,8 @@ jobs:
         run: |
           python -m pip install -r requirements.lock
           python -m pip check
-          ruff check app migrations tests/test_health.py
-          ruff format --check app migrations tests/test_health.py
+          ruff check app migrations tests/test_health.py tests/test_sync.py
+          ruff format --check app migrations tests/test_health.py tests/test_sync.py
           mypy app
           python -m alembic upgrade head
           python -m alembic upgrade head
@@ -44,6 +44,6 @@ jobs:
           (cd apps/web && npm start) &
           curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
           curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/ > /tmp/status.html
-          grep -q "Conexão ativa" /tmp/status.html
+          grep -q "vagas de tecnologia" /tmp/status.html
       - if: always()
         run: docker compose down

@@ -1,0 +1,9 @@
+# 0002 · Coleta local com PostgreSQL e APScheduler
+
+Decisão de 16/12/2026. Um processo Python dedicado consulta a fila a cada cinco segundos. A agenda é persistida em worker_state. Uma transação curta protege os pedidos e um índice único limita a uma execução pendente ou ativa. O bloqueio de sessão PostgreSQL serializa os workers e é liberado se a conexão cair. Ao retomar, o novo dono marca a execução abandonada como falha. Dados de fontes já confirmadas ficam preservados. O próximo ciclo usa os mesmos identificadores.
+
+O intervalo da agenda é de no mínimo uma hora. A atualização manual usa a mesma fila com espera padrão de cinco minutos. O intervalo de cada fonte é contado a partir da última tentativa. A Himalayas aguarda pelo menos uma hora. Respeitar Retry-After. A consulta parcial é aproveitada, com registro explícito do limite.
+
+O catálogo é pessoal. As quatro fontes usam os conectores limitados da P0. O worker não consulta páginas de candidatura, não testa novamente os links bloqueados e não faz download de documentos. Vagas recebidas pela API ainda precisam de confirmação de abertura. A P3 deverá mostrar atribuição, indicadores de verificação e endereços originais.
+
+Escolhemos preservar a descrição atual quando enviada na listagem e o hash das versões anteriores. Não há arquivo histórico do texto integral. A listagem da Joonow fornece metadados e links sem descrição. Na P2 não há solicitação de detalhes para cada anúncio. A política da fonte exige atualização em até 24 horas. A visualização current_origins oculta os dados após 23 horas. O worker exclui os registros antigos dessa fonte, inclusive as versões, na próxima passagem. Quando o computador está desligado não há limpeza física. Não replicar a base nem publicar um serviço concorrente. Consultar as [condições das fontes](../integrations/sources.md).

@@ -1,6 +1,6 @@
 # Job Discovery
 
-Piloto local em português para encontrar vagas de tecnologia no Brasil. A P1 conecta interface, API e banco. O catálogo persistente e a coleta agendada ficam para P2. Consulte o [roadmap](docs/product/roadmap.md), a [arquitetura](docs/architecture/overview.md) e a [decisão sobre o piloto](docs/decisions/0001-local.md).
+Piloto local em português para encontrar vagas de tecnologia no Brasil. A P2 mantém o catálogo no PostgreSQL e mostra a situação da coleta de quatro fontes. O feed com filtros fica para a P3. Consulte o [roadmap](docs/product/roadmap.md), a [arquitetura](docs/architecture/overview.md) e a [decisão sobre o piloto](docs/decisions/0001-local.md).
 
 ## Instalação em ambiente novo
 
@@ -47,7 +47,24 @@ npm.cmd run check
 npm.cmd start
 ```
 
-Abra [o diagnóstico](http://127.0.0.1:3000) e [a API](http://127.0.0.1:8000/health). Para encerrar, use Ctrl+C nos terminais. Na raiz, execute `docker compose stop db` com a configuração do Compose ou `& $pg -D .local/data -w stop` no terminal do banco local. Não exponha esses serviços à rede.
+Abra [o painel](http://127.0.0.1:3000) e [a API](http://127.0.0.1:8000/health). Para encerrar, use Ctrl+C nos terminais. Na raiz, execute `docker compose stop db` com a configuração do Compose ou `& $pg -D .local/data -w stop` no terminal do banco local. Não exponha esses serviços à rede.
+
+## Motor de coleta da P2
+
+Em um terceiro terminal, na raiz, carregue a mesma variável POSTGRES_PASSWORD do terminal da API. Para o PostgreSQL já preparado neste computador, execute
+
+```powershell
+$env:POSTGRES_PASSWORD = Get-Content .local/pgpass -Raw
+$py = (Resolve-Path .venv/Scripts/python.exe).Path
+Set-Location apps/api
+& $py -m app.worker
+```
+
+Com Compose, substitua a primeira linha pelo comando que carrega a senha do .env. O worker inicia uma coleta quando a agenda vence. Deixe o processo e o banco ligados. Ctrl+C encerra o processo. A opção --once solicita uma única execução respeitando as travas. Os valores opcionais INGESTION_INTERVAL_MINUTES (60) e MANUAL_REFRESH_COOLDOWN_SECONDS (300) são variáveis de ambiente do worker e da API.
+
+Use **Atualizar vagas** em [Job Discovery](http://127.0.0.1:3000). A interface acompanha a fila. Sem worker os pedidos ficam pendentes. [GET /api/v1/sources](http://127.0.0.1:8000/api/v1/sources) informa totais, agendamento e métricas. POST /api/v1/sync-runs usa o cabeçalho X-Job-Discovery com valor local e devolve 202 com o identificador ou 429 com Retry-After. GET /api/v1/sync-runs/{id} acompanha a execução.
+
+[Resultados medidos](docs/integrations/p2.md) e [decisões de coleta](docs/decisions/0002-ingestion.md).
 
 ## Consultas da P0
 

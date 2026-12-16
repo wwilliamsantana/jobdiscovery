@@ -7,7 +7,7 @@ header, footer, small { color: #515f5c; font-size: 14px }
 header { border-bottom: 1px solid #ced7d1; padding: 26px 0 }
 strong { color: #142e2b; font-size: 20px; letter-spacing: -.7px }
 strong span { color: var(--accent); font-size: 26px; vertical-align: -1px }
-section { padding: clamp(50px,9vw,110px) 0 56px }
+section { padding: clamp(32px,6vw,74px) 0 40px }
 small { font: 600 13px monospace; text-transform: uppercase; letter-spacing: .09em; color: var(--accent) }
 h1 { margin: 16px 0; font-size: clamp(38px,6vw,72px); line-height: 1.05; letter-spacing: -.058em }
 p { max-width: 470px; color: #415450; line-height: 1.6; font-size: 18px }
@@ -16,8 +16,22 @@ dl { margin:0; border-top: 1px solid #b5c5bc }
 dl div { border-bottom: 1px solid #ced7d1; padding: 22px 0 }
 dd { margin:0; color:var(--accent); font-weight: 600 }
 footer { margin-top: 26px; flex-wrap: wrap }
-a { background:#163d36; color:white; text-decoration:none; padding:14px 20px; border-radius:9px; font-weight:600 }
-a span { margin-left:10px }
-a:focus-visible { outline: 3px solid #018260; outline-offset: 4px }
-@media (hover:hover) { a:hover { background:#006b55 } }
+button { border:0; cursor:pointer; font:inherit; background:#163d36; color:white; text-decoration:none; padding:14px 20px; border-radius:9px; font-weight:600 }
+a { color:#006b55; text-underline-offset:3px }
+button:focus-visible,a:focus-visible { outline: 3px solid #018260; outline-offset: 4px }
+@media (hover:hover) { button:hover:not(:disabled) { background:#006b55 } }
 @media (max-width:600px) { svg {display:none} header {flex-wrap:wrap} section {padding-bottom:28px} }
+
+h2 { font-size:20px; font-weight:600; letter-spacing:-.03em }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; color:#415450; font-size:14px }
+button:disabled { opacity:.7; cursor:wait }
+table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums }
+th,td { border-bottom:1px solid #ced7d1; padding:16px 8px; font-size:15px }
+thead th { color:#515f5c; font-size:13px; font-weight:500 }
+tr > :last-child {text-align:right}
+td span { color:#8b4e07 }
+@media(max-width:650px) {
+  tr > :last-child { display:none }
+  th,td { padding:14px 3px; font-size:13px; overflow-wrap:anywhere }
+  tr > :nth-child(3) { width:39% }
+}
