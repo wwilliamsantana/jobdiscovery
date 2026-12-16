@@ -29,7 +29,7 @@ def ready() -> bool:
         return bool(
             db.scalar(
                 text(
-                    "SELECT EXISTS(SELECT 1 FROM alembic_version WHERE version_num='0001') "
+                    "SELECT EXISTS(SELECT 1 FROM alembic_version WHERE version_num='0002') "
                     "AND EXISTS(SELECT 1 FROM users WHERE local_owner)"
                 )
             )

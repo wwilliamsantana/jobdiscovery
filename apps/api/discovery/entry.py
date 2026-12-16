@@ -67,7 +67,7 @@ def normalize(source, row):
     return uid, company, title, url, apply, valid
 
 
-def eligible(title):
+def eligible(title: str) -> bool:
     text = fold(title)
     excluded = ("banco de talentos", "talent pool", "cnc", "ou civil", "programador de producao",
                 "programador de manutencao", "seguranca quimica", "digitador", "cadastro de dados")

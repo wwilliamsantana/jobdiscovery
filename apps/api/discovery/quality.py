@@ -38,7 +38,7 @@ class Job:
     status: str = "unchecked"
 
     @property
-    def level(self):
+    def level(self) -> str:
         return match(self.title, LEVELS)
 
 
@@ -52,7 +52,7 @@ def key(text):
     return " ".join(re.findall(r"\w+", fold(text)))
 
 
-def safe(job):
+def safe(job: Job) -> bool:
     try:
         url = urlsplit(job.url)
         if url.scheme != "https" or url.netloc not in HOSTS[job.source]:
@@ -94,7 +94,7 @@ def check(job):
         return "network_error"
 
 
-def convert(board, row):
+def convert(board: str, row: dict) -> Job | None:
     if board in BOARDS:
         data = board_job(board, row)
         if not brazil(data["location"]):
@@ -209,7 +209,7 @@ def same_remote(a, b):
     return SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.99
 
 
-def groups(jobs):
+def groups(jobs: list[Job]) -> list[list[Job]]:
     identities = {}
     buckets = []
     for job in jobs:
