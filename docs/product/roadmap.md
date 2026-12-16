@@ -1,0 +1,14 @@
+# Roadmap
+
+| ID | Prioridade | Estado | Aceite |
+|---|---|---|---|
+| P0.1 | Alta | concluído | Base Python e testes locais |
+| P0.2 | Alta | em andamento | Medir duas APIs públicas e revisar duplicidade |
+| P0.3 | Alta | planejado | 100 vagas únicas de TI no Brasil, 30 iniciais, links utilizáveis em 100%, descrições disponíveis e permitidas em 80%, frequência e custo aprovados |
+| P1 | Alta | planejado | Após aprovação, conectar web, API e banco |
+| P2 | Alta | planejado | Coleta persistente idempotente e agendada |
+| P3 | Alta | planejado | Filtrar, salvar e abrir vagas reais |
+| P4 | Média | planejado | Comparar requisitos com evidências do perfil |
+| P5 | Média | planejado | Criar, revisar e exportar currículo |
+| P6 | Média | planejado | Acompanhar candidatura e versão enviada |
+| P7 | Baixa | planejado | Avaliar extensões com aprovação |
