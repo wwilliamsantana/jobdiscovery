@@ -6,7 +6,7 @@
 
 Cinco anúncios júnior, um estágio e nenhum trainee identificado. Nível desconhecido em 41. A revisão das exclusões recuperou Analytics e Projetos em Tecnologia. Mantivemos bancos genéricos e títulos ambíguos de marketing fora da contagem.
 
-As seis páginas de entrada abriram na verificação manual. Nenhuma candidatura enviada. A XP restringe a vaga a pessoas com deficiência. Uma das vagas da Sezzle exige experiência contábil. A meta de 30 vagas iniciais segue pendente, assim como a validação de todos os links, retenção, custos e frequência. Priorizar fontes específicas de estágio e avaliação da Adzuna. Não avançar para P1.
+As seis páginas de entrada abriram na verificação manual. Nenhuma candidatura enviada. A XP restringe a vaga a pessoas com deficiência. Uma das vagas da Sezzle exige experiência contábil. A meta de 30 vagas iniciais segue pendente, assim como a validação de todos os links, retenção, custos e frequência. Priorizar fontes específicas de estágio e trainee sem exigência de cartão de crédito. Não avançar para P1.
 
 ## Primeira rodada
 
@@ -24,4 +24,4 @@ Amostra de revisão de seis títulos e links de CI&T e VTEX. Zero fusões por ID
 
 Classificação por título e local, com lista parcial de cidades e cargos. Pode perder vagas ou incluir falsos positivos. Não infere experiência pela descrição. Não houve cobrança observada. Ver [condições](sources.md) e [comandos](../../README.md).
 
-Priorizar programas de entrada e mais quadros com vagas brasileiras. Avaliar Adzuna com credenciais próprias. Repetir a medição e revisar links, duplicatas, retenção e frequência antes da P1.
+Priorizar programas de entrada e mais quadros com vagas brasileiras. Repetir a medição e revisar links, duplicatas, retenção e frequência antes da P1.

@@ -94,13 +94,14 @@ Agregadores autorizados (busca ampla) + APIs de ATS (boards conhecidos) + APIs/f
 
 ### 4.2 Fontes candidatas à investigação
 
+Na P0, excluir fontes que exigem cartão de crédito para acesso.
+
 Não presumir cobertura, custo, autorização ou integração funcional. Conferir documentação oficial, termos de uso/reutilização, autenticação, rate limits, retenção e frequência antes de ativar.
 
 | Fonte | Estratégia a investigar | Ordem |
 |---|---|---:|
 | Greenhouse | Job Board API documentada por board/empresa | 1 |
 | Lever | Postings API documentada por board/empresa | 1 |
-| Adzuna | API agregadora, credenciais e cobertura BR | 2 |
 | Jooble | API agregadora, credenciais e cobertura BR | 2 |
 | SmartRecruiters | Posting API por empresa; verificar acesso | 2 |
 | Ashby / Workable | APIs de quadros de carreira, se autorizadas | 3 |
@@ -112,7 +113,6 @@ Não presumir cobertura, custo, autorização ou integração funcional. Conferi
 Documentação para começar (validar versão atual):
 - Greenhouse: https://developers.greenhouse.io/job-board.html
 - Lever: https://github.com/lever/postings-api
-- Adzuna: https://developer.adzuna.com/
 - Jooble: https://jooble.org/api/about
 - SmartRecruiters: https://developers.smartrecruiters.com/
 
@@ -239,7 +239,7 @@ Completar edição/exclusão/download na fase correspondente; documentar payload
 - Sanitizar HTML/links, evitar XSS e SSRF (4.3). Upload PDF/DOCX: limite proposto 10 MB, validar assinatura/tipo; rejeitar corrupção, traversal, zip bombs, macros e arquivos perigosos.
 - Minimizar dados pessoais (não exigir CPF, RG, foto, estado civil, data de nascimento). Exportar/excluir dados; documentar retenção, finalidade, segurança e direitos do titular considerando LGPD. Sem alegar conformidade jurídica certificada.
 - Nunca colocar segredos, contatos, CVs reais ou dumps em Git/logs/fixtures. Logs estruturados: IDs, contagens, duração e erros sanitizados.
-- .env.example apenas placeholders. Variáveis propostas: DATABASE_URL, APP_ENV, APP_ORIGIN, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY, OPENAI_MODEL, ADZUNA_APP_ID, ADZUNA_APP_KEY, JOOBLE_API_KEY, INGESTION_INTERVAL_MINUTES, MANUAL_REFRESH_COOLDOWN_SECONDS. Exigir só recursos ativos; separar públicas/privadas.
+- .env.example apenas placeholders. Variáveis propostas: DATABASE_URL, APP_ENV, APP_ORIGIN, SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY, OPENAI_MODEL, JOOBLE_API_KEY, INGESTION_INTERVAL_MINUTES, MANUAL_REFRESH_COOLDOWN_SECONDS. Exigir só recursos ativos; separar públicas/privadas.
 - Limitar custo de IA/fontes; sem autorização/configuração, manter recurso desativado sem quebrar fluxo manual. Reavaliar privacidade e permissões antes de comercializar.
 
 ## 7. Design Engineering e UX
