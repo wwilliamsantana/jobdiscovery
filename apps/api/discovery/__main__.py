@@ -32,7 +32,7 @@ def normalize(board: str, raw: dict) -> dict:
 
 def measure(board: str, pages: int, fetch=fetch_jobs, review=False) -> dict:
     start = time.monotonic()
-    counts = Counter(dict(raw=0, relevant=0, unique=0, entry=0, duplicates=0,
+    counts = Counter(dict(raw=0, relevant=0, unique=0, entry=0, intern=0, trainee=0, junior=0, duplicates=0,
                           descriptions=0, links=0, missing_location=0, unknown_level=0,
                           invalid=0, similar=0, pages=0))
     cursor = 0
@@ -52,6 +52,9 @@ def measure(board: str, pages: int, fetch=fetch_jobs, review=False) -> dict:
                     counts["invalid"] += 1
                     continue
                 counts["missing_location"] += int(not job["location"])
+                if (review and brazil(job["location"]) and job["family"] == "unknown"
+                        and job["level"] in {"intern", "junior", "trainee"}):
+                    print(ascii(("excluded", board, job["title"])))
                 if not brazil(job["location"]) or job["family"] == "unknown":
                     continue
                 counts["relevant"] += 1
@@ -67,7 +70,11 @@ def measure(board: str, pages: int, fetch=fetch_jobs, review=False) -> dict:
                         print(ascii((key, titles[key], job["id"])))
                 titles[key] = job["id"]
                 counts["unique"] += 1
-                counts["entry"] += int(job["level"] in {"intern", "trainee", "junior"})
+                if job["level"] in {"intern", "trainee", "junior"}:
+                    counts["entry"] += 1
+                    counts[job["level"]] += 1
+                    if review:
+                        print(ascii((board, job["level"], job["title"], job["location"], job["link"])))
                 counts["unknown_level"] += int(job["level"] == "unknown")
                 counts["links"] += int(bool(job["link"]))
                 counts["descriptions"] += int(job["description"])

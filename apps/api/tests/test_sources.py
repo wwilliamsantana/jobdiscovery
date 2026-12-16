@@ -11,6 +11,18 @@ ROW = dict(id="1", text="Estágio em Dados", categories={"location": "Brasil"},
 
 
 class Sources(unittest.TestCase):
+    def test_entry_breakdown(self):
+        titles = ["Software Intern", "Data Engineer Trainee", "Developer Jr",
+                  "Sales Intern", "Software Engineer I", "Senior Software Engineer"]
+        rows = [dict(ROW, id=str(i), text=t, hostedUrl=f"https://jobs.lever.co/ciandt/{i}")
+                for i, t in enumerate(titles)]
+        rows.extend([rows[0], dict(ROW, categories={"location": "LATAM"})])
+        result = measure("ciandt", 1, lambda *_: (rows, None))
+        self.assertEqual(result["unique"], 5)
+        self.assertEqual(result["entry"], 3)
+        for key in ("intern", "trainee", "junior", "duplicates", "unknown_level"):
+            self.assertEqual(result[key], 1)
+
     def test_pagination(self):
         self.assertEqual(fetch_jobs("ciandt", 0, lambda _: [ROW]*100)[1], 100)
         self.assertEqual(fetch_jobs("ciandt", 100, lambda _: []), ([], None))

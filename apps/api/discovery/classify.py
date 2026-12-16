@@ -8,7 +8,8 @@ def fold(value: str) -> str:
 
 
 FAMILIES = {
-    "data": r"data (?:engineer|scientist|analyst|developer|architect|science)|dados|machine learning|analytics engineer|business intelligence",
+    "data": r"data (?:engineer|scientist|analyst|developer|architect|science)|dados|machine learning|analytics engineer|analista de analytics|business intelligence",
+    "project": r"projetos (?:em|de) (?:tecnologia|ti)",
     "security": r"cybersecurity|seguranca da informacao|security engineer",
     "qa": r"qa|quality assurance|test automation|testes",
     "infra": r"devops|sre|cloud engineer|service desk|help desk|suporte tecnico|site reliability|infraestrutura",

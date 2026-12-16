@@ -5,6 +5,23 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, build_opener
 
 BOARDS = {
+    "inter": ("greenhouse", "Inter"),
+    "gympass": ("greenhouse", "Wellhub"),
+    "quintoandar": ("greenhouse", "QuintoAndar"),
+    "marketdata": ("greenhouse", "Marketdata"),
+    "pagarme": ("greenhouse", "Pagar.me"),
+    "zippi": ("lever", "Zippi"),
+    "sezzle": ("greenhouse", "Sezzle"),
+    "sezzleinternships": ("greenhouse", "Sezzle Internships"),
+    "c6bank": ("greenhouse", "C6 Bank"),
+    "xpinc": ("greenhouse", "XP Inc."),
+    "rdstation": ("greenhouse", "RD Station"),
+    "arcoeducacao": ("greenhouse", "Arco"),
+    "elo": ("greenhouse", "Elo"),
+    "ilia": ("greenhouse", "ilia"),
+    "estagio_agibank_2026": ("greenhouse", "Agibank"),
+    "vmlenterprisesolutions": ("greenhouse", "VML Enterprise Solutions"),
+    "coderio": ("lever", "Coderio"),
     'napratica': ('greenhouse', 'Na Prática'),
     "ciandt": ("lever", "CI&T"),
     "vtex": ("greenhouse", "VTEX"),

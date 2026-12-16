@@ -14,3 +14,8 @@ class Classification(unittest.TestCase):
         self.assertEqual(match("Senior Developer Jr", LEVELS), "senior")
         self.assertEqual(match("Associate I", LEVELS), "unknown")
         self.assertEqual(match("Comercial Jr", FAMILIES), "unknown")
+
+    def test_technology_context(self):
+        self.assertEqual(match("Analista de Analytics Jr", FAMILIES), "data")
+        self.assertEqual(match("Projetos em Tecnologia Jr", FAMILIES), "project")
+        self.assertEqual(match("Projetos comerciais Jr", FAMILIES), "unknown")
