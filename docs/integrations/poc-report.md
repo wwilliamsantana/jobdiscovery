@@ -1,6 +1,6 @@
 # P0 em 16/12/2026
 
-Resultado mais recente na [auditoria de qualidade](quality.md). P0 em aberto.
+Consultar a [avaliação de viabilidade](viability.md) e a [auditoria de qualidade](quality.md). P0 em aberto.
 
 ## Rodada ampliada
 

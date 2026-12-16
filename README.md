@@ -35,3 +35,7 @@ O primeiro comando mede anúncios de TI no Brasil e o subconjunto de entrada. Co
 Os arquivos output/quality.json e output/details.json são substituídos a cada execução. O código de saída indica erros técnicos de coleta, não aprovação da P0. Confira também partial_queries, pages e as descrições. Não some rodadas diferentes. Para uma conferência rápida da deduplicação, use `python -m discovery.quality --listings-only`. A saída output/listings.json cobre apenas listagens. Campos ausentes nessa modalidade não indicam falha da página ou da descrição detalhada. A opção --remaining-joonow serve somente para complementar uma amostra anterior restrita a descrições de nível inicial. A execução padrão já consulta todos os níveis.
 
 A atribuição e os limites estão no [registro de fontes](docs/integrations/sources.md).
+
+## Viabilidade e conferência de links
+
+Em apps/api, execute `python -m discovery.links` para gerar output/links.csv com hashes por URL. O comando verifica as páginas da Greenhouse e consulta apenas as listagens nas outras três fontes. A coluna browser do [registro de viabilidade](docs/integrations/viability.md) foi acrescentada após a revisão visual. Nenhum resultado de navegador é inferido pelo comando.
