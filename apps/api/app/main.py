@@ -6,9 +6,13 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .database import ready
 from .routes import router
+from .resumes import router as resumes_router
 from .jobs import router as jobs_router
 
 app = FastAPI(title="Job Discovery", version="0.1.0")
+
+
+app.include_router(resumes_router)
 app.include_router(router)
 app.include_router(jobs_router)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])

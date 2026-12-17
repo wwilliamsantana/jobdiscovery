@@ -103,3 +103,9 @@ Em apps/api, execute `python -m discovery.links` para gerar output/links.csv com
 
 Abra [Explorar vagas](http://127.0.0.1:3000/) para consultar todo o catálogo ativo. A API entrega até 100 itens por página e o painel reúne as páginas antes de aplicar filtros. Selecione uma vaga para consultar as origens e abrir a candidatura. Favoritos, ocultação, importações por descrição e buscas salvas usam o proprietário local no PostgreSQL. O filtro de remuneração procura valores no texto disponível. A ausência de descrição é sinalizada nos detalhes.
 Revisão móvel: em apps/web, execute `node tests/mobile.mjs` com o painel e a API ativos. Configure CHROMIUM_PATH para o executável local do Chromium. O teste compara os filtros com o catálogo, abre a vaga e verifica o retorno à lista em 320 e 390 px.
+
+## Editor de currículos
+
+No painel, abra os detalhes da vaga e selecione **Preparar currículo**. Comece em branco ou use uma versão de outro currículo já salvo como base. Edite as seções e confira a prévia. **Salvar versão** grava o texto no PostgreSQL local. **Meus currículos** permite retomar a edição, inclusive após a saída da vaga do catálogo.
+
+Use **Imprimir / PDF** e escolha o destino PDF no navegador. Desative cabeçalhos e rodapés na impressão se o navegador acrescentar a URL. A página imprime apenas as seções preenchidas. A importação de arquivos, a exportação DOCX e as sugestões de IA continuam no backlog. Após atualizar o projeto, aplique a migration com o comando Alembic da seção de instalação e reinicie a API e o painel.

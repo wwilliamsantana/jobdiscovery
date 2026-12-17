@@ -10,6 +10,6 @@
 | P2 | Alta | validado | [Coleta real das quatro fontes e atualização manual](../integrations/p2.md). Agendamento configurado. Monitorar ciclos horários |
 | P3 | Alta | concluído | Filtrar, salvar e abrir vagas reais |
 | P4 | Média | planejado | Comparar requisitos com evidências do perfil |
-| P5 | Média | planejado | Criar, revisar e exportar currículo |
+| P5 | Média | em andamento | Criar, revisar e exportar currículo |
 | P6 | Média | planejado | Acompanhar candidatura e versão enviada |
 | P7 | Baixa | planejado | Avaliar extensões com aprovação |

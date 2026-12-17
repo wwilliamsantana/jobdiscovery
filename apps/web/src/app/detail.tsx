@@ -68,7 +68,7 @@ export function Detail({job:j,now,back,toggle,notify}:Props){
      {j.family!=="unknown"&&<span><Layers3/>{areas[j.family]}</span>}
      {mode(j)&&<span>{mode(j)}</span>}
    </div>
-   <div className="go">
+   <div className="go"><a href={"/curriculos/"+j.id}>Preparar currículo</a>
      {external&&<a className="primary" target="_blank" rel="noopener noreferrer" href={external}>Ver vaga original <ArrowUpRight/></a>}
      <div className="sources">{j.origins.map(o=><span key={o.url}>Via {o.url?<a href={o.url} target="_blank" rel="noopener noreferrer">{names[o.source]}</a>:"importação manual"}</span>)}</div>
    </div>
