@@ -98,3 +98,7 @@ A atribuição e os limites estão no [registro de fontes](docs/integrations/sou
 ## Viabilidade e conferência de links
 
 Em apps/api, execute `python -m discovery.links` para gerar output/links.csv com hashes por URL. O comando verifica as páginas da Greenhouse e consulta apenas as listagens nas outras três fontes. A coluna browser do [registro de viabilidade](docs/integrations/viability.md) foi acrescentada após a revisão visual. Nenhum resultado de navegador é inferido pelo comando.
+
+## Painel da P3
+
+Abra [Explorar vagas](http://127.0.0.1:3000/) para consultar todo o catálogo ativo. A API entrega até 100 itens por página e o painel reúne as páginas antes de aplicar filtros. Selecione uma vaga para consultar as origens e abrir a candidatura. Favoritos, ocultação, importações por descrição e buscas salvas usam o proprietário local no PostgreSQL. O filtro de remuneração procura valores no texto disponível. A ausência de descrição é sinalizada nos detalhes.
