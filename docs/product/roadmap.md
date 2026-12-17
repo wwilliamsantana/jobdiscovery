@@ -8,7 +8,7 @@
 | P0.4 | Alta | em andamento | [Auditoria](../integrations/quality.md) de duplicatas e descrições. Resolver verificação dos links pendentes e revisar a qualidade da amostra |
 | P1 | Alta | validado | Web, API e PostgreSQL conectados localmente. Compose e CI pendentes de execução |
 | P2 | Alta | validado | [Coleta real das quatro fontes e atualização manual](../integrations/p2.md). Agendamento configurado. Monitorar ciclos horários |
-| P3 | Alta | em andamento | Filtrar, salvar e abrir vagas reais |
+| P3 | Alta | concluído | Filtrar, salvar e abrir vagas reais |
 | P4 | Média | planejado | Comparar requisitos com evidências do perfil |
 | P5 | Média | planejado | Criar, revisar e exportar currículo |
 | P6 | Média | planejado | Acompanhar candidatura e versão enviada |

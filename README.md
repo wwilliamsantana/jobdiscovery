@@ -102,3 +102,4 @@ Em apps/api, execute `python -m discovery.links` para gerar output/links.csv com
 ## Painel da P3
 
 Abra [Explorar vagas](http://127.0.0.1:3000/) para consultar todo o catálogo ativo. A API entrega até 100 itens por página e o painel reúne as páginas antes de aplicar filtros. Selecione uma vaga para consultar as origens e abrir a candidatura. Favoritos, ocultação, importações por descrição e buscas salvas usam o proprietário local no PostgreSQL. O filtro de remuneração procura valores no texto disponível. A ausência de descrição é sinalizada nos detalhes.
+Revisão móvel: em apps/web, execute `node tests/mobile.mjs` com o painel e a API ativos. Configure CHROMIUM_PATH para o executável local do Chromium. O teste compara os filtros com o catálogo, abre a vaga e verifica o retorno à lista em 320 e 390 px.
