@@ -335,3 +335,5 @@ Ao receber "inicie o projeto": ler instruções, inspecionar workspace, apresent
 
 ## Orientação do proprietário
 Fazer um commit local por entrega significativa, após verificar alterações e testes.
+
+Decisão vigente do proprietário (17/12/2026): concentrar o produto exclusivamente na descoberta, consulta e organização de vagas. As propostas anteriores de perfil profissional, compatibilidade pessoal, currículos e acompanhamento de candidaturas ficam fora do escopo ativo.

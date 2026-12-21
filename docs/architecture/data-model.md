@@ -8,6 +8,6 @@ jobs identifica o grupo deduplicado. job_sources possui uma chave por fonte e id
 
 sources controla ativação, intervalo e próxima tentativa após erros. Os quadros permitidos ficam em discovery/sources.py. sync_runs e sync_source_results registram o ciclo e os resultados por fonte. worker_state armazena o último sinal e o horário previsto.
 
-## Currículos manuais
+## Histórico de migrações
 
-`resume_versions` guarda uma linha por proprietário, vaga e número de versão. Cada linha contém as seções do documento e o snapshot da vaga obtido do catálogo na primeira gravação. Quando há base, o snapshot identifica a vaga e a versão de origem. A chave primária impede gravações concorrentes com a mesma versão. O currículo pode ser reaberto pelo índice pessoal quando a vaga expira.
+A revisão 0004 foi aplicada antes da retirada do editor. Sua tabela permanece no banco para preservar dados existentes. A aplicação não lê nem grava esses registros.
