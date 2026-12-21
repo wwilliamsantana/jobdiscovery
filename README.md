@@ -1,6 +1,6 @@
 # Job Discovery
 
-Piloto local em português para encontrar vagas de tecnologia no Brasil. A P2 mantém o catálogo no PostgreSQL e mostra a situação da coleta de quatro fontes. O feed com filtros fica para a P3. Consulte o [roadmap](docs/product/roadmap.md), a [arquitetura](docs/architecture/overview.md) e a [decisão sobre o piloto](docs/decisions/0001-local.md).
+Piloto local em português para encontrar vagas de tecnologia no Brasil. O painel reúne vagas de quatro fontes no PostgreSQL, com busca, filtros, favoritos e links para os anúncios. A prioridade é estágio, trainee e júnior. Consulte o [roadmap](docs/product/roadmap.md), a [arquitetura](docs/architecture/overview.md) e a [decisão sobre o piloto](docs/decisions/0001-local.md).
 
 ## Instalação em ambiente novo
 
@@ -15,7 +15,7 @@ $env:POSTGRES_PASSWORD = (Get-Content .env | Where-Object { $_ -match '^POSTGRES
 docker compose up -d --wait db
 ```
 
-## Banco já preparado neste computador
+## Alternativa para uma instalação local já preparada
 
 Sem Docker no ambiente de teste, usei PostgreSQL 17.12 do pacote @embedded-postgres/windows-x64@17.12.0-beta.19 em .local, fora do Git. Não inicie o Compose junto. Para reutilizar a instalação de teste na raiz, use o bloco abaixo em vez do anterior. O banco não inicia automaticamente com o Windows.
 
@@ -47,7 +47,7 @@ npm.cmd run check
 npm.cmd start
 ```
 
-Abra [o painel](http://127.0.0.1:3000) e [a API](http://127.0.0.1:8000/health). Para encerrar, use Ctrl+C nos terminais. Na raiz, execute `docker compose stop db` com a configuração do Compose ou `& $pg -D .local/data -w stop` no terminal do banco local. Não exponha esses serviços à rede.
+Abra [o painel](http://127.0.0.1:3000) e [a API](http://127.0.0.1:8000/health). Para encerrar, use Ctrl+C nos terminais. Na raiz, execute `docker compose stop db` com a configuração do Compose ou `& $pg -D .local/data -w stop` no terminal do banco local. O piloto usa um único proprietário e pressupõe um computador de confiança. O cabeçalho X-Job-Discovery identifica chamadas da aplicação e não autentica usuários. Mantenha API, painel e banco vinculados a 127.0.0.1 e evite túneis públicos ou encaminhamento de portas. Guarde a senha e os backups fora do repositório.
 
 ## Motor de coleta da P2
 

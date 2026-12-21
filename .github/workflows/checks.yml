@@ -44,6 +44,6 @@ jobs:
           (cd apps/web && npm start) &
           curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
           curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/ > /tmp/status.html
-          grep -q "vagas de tecnologia" /tmp/status.html
+          grep -q "Explorar vagas" /tmp/status.html
       - if: always()
         run: docker compose down
